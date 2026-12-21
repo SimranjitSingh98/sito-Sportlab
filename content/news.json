@@ -6,6 +6,61 @@
       "news": [
         {
           "stato": "in-evidenza",
+          "titolo": "Halloween in pista: streghe e zombie sui pattini a Pontecagnano",
+          "titolo_seo": "Halloween sui pattini a Pontecagnano | SportLab",
+          "data": "31/10/2026",
+          "descrizioneBreve": "La festa di Halloween di SportLab al pattinodromo di Via Lazio: costumi, trucco, dolcetti e pattinaggio per i bambini di Pontecagnano e Salerno.",
+          "descrizioneCompleta": "Pontecagnano Faiano, 31 ottobre 2026. Stasera il pattinodromo di Via Lazio ha fatto paura sul serio. Zombie sui pattini, streghe che sfrecciavano, diavoletti e mostriciattoli con caschi e protezioni: per Halloween l'allenamento di ASD Sport Lab è diventato una festa in maschera su rotelle.\n\n## Costumi, trucco e dolcetti\n\nC'erano cappelli a punta, gonne di tulle viola e arancioni, zucche sulle magliette e ragni disegnati sulle guance. A fine serata il trucco si era già quasi tutto sciolto, ma i sorrisi no. E siccome è Halloween, sono arrivati anche i dolcetti, distribuiti in pista da un secchiello arancione.\n\nI costumi erano bellissimi, le facce ancora di più.\n\n## Tutti insieme, qualunque sia la disciplina\n\nPattinaggio artistico, pattinaggio corsa, hockey inline e roller cross: per una sera non contava quale si pratica di solito. Grandi e piccoli hanno condiviso la stessa pista, tra foto di gruppo, versi da mostro e tanto divertimento. Per i bambini che hanno iniziato da poco è stato anche un modo per conoscere i compagni e prendere confidenza con i pattini giocando.\n\n## Grazie alle famiglie\n\nGrazie a tutte le famiglie che hanno preparato i travestimenti e sono venute a fare il tifo a bordo pista, agli allenatori e ai ragazzi, che si sono divertiti come matti. Cercate i vostri bambini tra le foto 👻\n\n## Vuoi provare anche tu?\n\nA Pontecagnano Faiano, a pochi minuti da Salerno, ci sono i [corsi di pattinaggio per bambini](/news/corsi-pattinaggio-bambini-pontecagnano-salerno-2026-2027.html), con la prima lezione gratuita. Ci trovate al pattinodromo di Via Lazio 8.",
+          "nota": "Buon Halloween da tutti noi 🖤🧡",
+          "cover": "images/news/foto/halloween-in-pista-2026-01.webp",
+          "cover_alt": "Foto di gruppo di Halloween al pattinodromo di Pontecagnano: bambini in costume sui pattini, genitori sugli spalti e striscione SportLab",
+          "cover_y": 0.75,
+          "galleria": [
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-01.webp",
+              "alt": "Foto di gruppo di Halloween al pattinodromo di Pontecagnano: bambini in costume sui pattini, genitori sugli spalti e striscione SportLab"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-02.webp",
+              "alt": "Gruppo di bambini in costume di Halloween con caschi e pattini insieme agli allenatori di ASD Sport Lab"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-03.webp",
+              "alt": "Atlete di ASD Sport Lab vestite da streghe e mostriciattoli in posa sulla pista"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-04.webp",
+              "alt": "Bambine con il viso truccato per Halloween che fanno il verso dei mostri"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-05.webp",
+              "alt": "Quattro bambine sui pattini con caschi colorati e costumi di Halloween viola e arancioni"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-06.webp",
+              "alt": "Due piccole pattinatrici vestite di nero con il trucco di Halloween sul viso"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-07.webp",
+              "alt": "Due bambine per mano sulla pista, una con gonna di tulle viola e l'altra con le corna rosse"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-08.webp",
+              "alt": "Dolcetti di Halloween da un secchiello arancione per i bambini in pista"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-09.webp",
+              "alt": "Allenatrice distribuisce i dolcetti di Halloween ai piccoli pattinatori"
+            },
+            {
+              "src": "images/news/foto/halloween-in-pista-2026-10.webp",
+              "alt": "Bambini con i caschi radunati attorno all'allenatore a bordo pista la sera di Halloween"
+            }
+          ],
+          "slug": "halloween-in-pista-pontecagnano-2026"
+        },
+        {
+          "stato": "in-evidenza",
           "titolo": "SportLab Christmas Show: più di 100 atleti e tre discipline in un'unica squadra",
           "titolo_seo": "SportLab Christmas Show 2026, pattinaggio a Pontecagnano",
           "data": "20/12/2026",

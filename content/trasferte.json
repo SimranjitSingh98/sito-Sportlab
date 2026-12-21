@@ -1,6 +1,16 @@
 {
   "trasferte": [
     {
+      "titolo": "4° Trofeo Città di Pescara",
+      "luogo": "Pescara",
+      "dataInizio": "2026-11-28",
+      "dataFine": "2026-11-29",
+      "descrizione": "Il primo trofeo della stagione 2026/2027: 20 agonisti di Sport Lab in gara tra 696 atleti. Prestazioni in crescita, alcuni podi sfiorati e tanta esperienza, soprattutto per chi è al primo anno in una nuova categoria. La pista è la stessa dei Campionati Italiani indoor di febbraio.",
+      "nota": "Primo trofeo della stagione 2026/2027.",
+      "cover": "images/trasferte/2026-11-trofeo-citta-pescara.webp",
+      "anno": 2027
+    },
+    {
       "titolo": "Manduria Roller Trophy",
       "luogo": "Manduria (TA)",
       "dataInizio": "2026-05-31",
@@ -196,6 +206,10 @@
     }
   ],
   "anni": [
+    {
+      "anno": 2027,
+      "riepilogo": "La stagione 2026/2027 è cominciata a Pescara con il 4° Trofeo Città di Pescara. A febbraio si torna sulla stessa pista per i Campionati Italiani indoor."
+    },
     {
       "anno": 2026,
       "riepilogo": "Il 2026 rappresenta un anno di grande crescita per Sportlab, con trasferte in tutta Italia, risultati di prestigio e una presenza costante nelle principali competizioni nazionali e regionali. Tra appuntamenti già disputati e gare ancora da affrontare, la stagione racconta un percorso ricco di esperienze, confronto e ambizione sportiva."

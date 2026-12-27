@@ -11,6 +11,7 @@
   (le foto da cui partono, copertine e gallerie, stanno in images/news/foto/)
 - news.html e index.html    elenco news scritto nell'HTML, tra i marcatori NEWS-...
 - news.html                 redirect dei vecchi link news.html?slug=... alle pagine nuove
+- news.html e gallery.html  dati strutturati JSON-LD (elenco articoli, foto della galleria)
 - 404.html                  pagina per gli indirizzi inesistenti (menu, pulsanti utili, ultime news)
 - sitemap.xml               tutte le pagine, con lastmod
 
@@ -560,6 +561,74 @@ def sostituisci(testo, nome, contenuto):
     return schema.sub(lambda m: m.group(1) + '\n' + contenuto + m.group(3), testo)
 
 
+def dati_pagina(url, tipo, nome, descrizione, contenuto):
+    """JSON-LD di una pagina elenco (News, Galleria): pagina, percorso Home > nome, società."""
+    dati = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': tipo,
+                '@id': f'{url}#webpage',
+                'url': url,
+                'name': nome,
+                'description': descrizione,
+                'inLanguage': 'it-IT',
+                'about': {'@id': ORG_ID},
+                'publisher': {'@id': ORG_ID},
+                'breadcrumb': {'@id': f'{url}#breadcrumb'},
+                **contenuto,
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': f'{url}#breadcrumb',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITO}/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': nome, 'item': url},
+                ],
+            },
+            {
+                '@type': 'SportsOrganization',
+                '@id': ORG_ID,
+                'name': 'ASD Sport Lab',
+                'url': f'{SITO}/',
+                'logo': LOGO,
+            },
+        ],
+    }
+    testo = json.dumps(dati, ensure_ascii=False, indent=2).replace('</', '<\\/')
+    return f'    <script type="application/ld+json">\n{testo}\n    </script>'
+
+
+def descrizione_pagina(testo):
+    return html.unescape(re.search(r'<meta name="description"\s+content="([^"]*)"', testo).group(1))
+
+
+def aggiorna_galleria():
+    """Dati strutturati della galleria, letti dalle foto presenti in gallery.html."""
+    percorso = Path('gallery.html')
+    s = percorso.read_text(encoding='utf-8')
+    foto = []
+    for tag in re.findall(r'<img\b[^>]*>', re.sub(r'<!--.*?-->', '', s, flags=re.S)):
+        attr = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+        if 'full-gallery-item' not in attr.get('class', ''):
+            continue
+        intera = attr.get('data-full') or attr['src']
+        voce = {
+            '@type': 'ImageObject',
+            'contentUrl': f'{SITO}/{intera}',
+            'thumbnailUrl': f"{SITO}/{attr['src']}",
+            'caption': html.unescape(attr.get('alt', '')),
+        }
+        dim = misure(intera)
+        if dim:
+            voce['width'], voce['height'] = dim
+        foto.append(voce)
+    s = sostituisci(s, 'GALLERIA-DATI', dati_pagina(
+        f'{SITO}/gallery.html', ['CollectionPage', 'ImageGallery'], 'Galleria',
+        descrizione_pagina(s), {'image': foto}))
+    percorso.write_text(s, encoding='utf-8')
+
+
 def aggiorna_elenchi(elenco, riepiloghi):
     anni = sorted({n['anno'] for n in elenco}, reverse=True)
     attivo = anni[0] if anni else None
@@ -582,6 +651,15 @@ def aggiorna_elenchi(elenco, riepiloghi):
         }})();
     </script>'''
     s = sostituisci(s, 'NEWS-REDIRECT', redirect)
+    s = sostituisci(s, 'NEWS-DATI', dati_pagina(
+        f'{SITO}/news.html', 'CollectionPage', 'News', descrizione_pagina(s),
+        {'mainEntity': {
+            '@type': 'ItemList',
+            'numberOfItems': len(elenco),
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'url': f"{SITO}/news/{n['slug']}.html", 'name': n['titolo']}
+                for i, n in enumerate(elenco, 1)],
+        }}))
     s = sostituisci(s, 'NEWS-ANNI', pill)
     s = sostituisci(s, 'NEWS-RIEPILOGO', riep)
     s = sostituisci(s, 'NEWS-ELENCO', cards)
@@ -660,6 +738,7 @@ def main():
             img.unlink()
             print(f'Rimossa {img}')
     aggiorna_elenchi(elenco, riepiloghi)
+    aggiorna_galleria()
     Path('404.html').write_text(pagina_404(elenco, header, menu, footer, wa), encoding='utf-8')
     scrivi_sitemap(elenco)
 

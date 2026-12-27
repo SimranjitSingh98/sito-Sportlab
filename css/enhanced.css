@@ -4110,3 +4110,45 @@ a.disc-card:hover {
         font-size: 0.7rem;
     }
 }
+
+/* ── BANNER COOKIE ────────────────────────────────────────────── */
+.cookie-banner {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1200;
+    width: min(440px, calc(100vw - 32px));
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid rgba(18, 59, 99, 0.12);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-hover);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.cookie-banner strong { color: var(--secondary-blue); }
+.cookie-banner a { color: var(--secondary-blue); text-decoration: underline; }
+.cookie-banner-azioni {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.cookie-banner-azioni button {
+    min-height: 44px;
+    border: 2px solid var(--secondary-blue);
+    border-radius: 999px;
+    background: var(--secondary-blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cookie-banner-azioni button:hover { background: #0d2c4a; }
+
+/* ── PAGINA PRIVACY ───────────────────────────────────────────── */
+.privacy-testo { max-width: 780px; margin: 0 auto; }
+.privacy-testo h2 { margin: 2.25rem 0 0.75rem; font-size: 1.4rem; color: var(--secondary-blue); }
+.privacy-testo p, .privacy-testo ul { margin-bottom: 1rem; }
+.privacy-testo ul { padding-left: 1.25rem; list-style: disc; }
+.privacy-testo a { color: var(--secondary-blue); text-decoration: underline; }

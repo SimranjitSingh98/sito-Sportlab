@@ -820,3 +820,97 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 });
+
+// ── Consenso cookie e Google Analytics ─────────────────────────────────────
+// Analytics si carica SOLO dopo "Accetta". La scelta vale 6 mesi e si cambia dal
+// link "Preferenze cookie" nel footer.
+(function () {
+    const ID = 'G-FY975VDD89';
+    const CHIAVE = 'sportlab-consenso-statistiche';
+    const DURATA = 180 * 24 * 60 * 60 * 1000;
+    const online = /(^|\.)asdsportlab\.eu$/.test(location.hostname);
+    let attivo = false;
+    let banner = null;
+
+    const leggiScelta = () => {
+        try {
+            const s = JSON.parse(localStorage.getItem(CHIAVE));
+            return s && Date.now() - s.data < DURATA ? s.scelta : null;
+        } catch (e) { return null; }
+    };
+    const salvaScelta = (scelta) => {
+        try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta, data: Date.now() })); } catch (e) { /* navigazione privata */ }
+    };
+
+    function gtag() { window.dataLayer.push(arguments); }
+
+    const avviaAnalytics = () => {
+        if (attivo) return;
+        attivo = true;
+        window['ga-disable-' + ID] = false;
+        window.dataLayer = window.dataLayer || [];
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'
+        });
+        gtag('js', new Date());
+        gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        if (!online) return; // in prova sul computer non si inviano dati
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+        document.head.appendChild(s);
+    };
+
+    const fermaAnalytics = () => {
+        attivo = false;
+        window['ga-disable-' + ID] = true;
+        document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => {
+            ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(d => {
+                document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+        });
+    };
+
+    const chiudi = () => { if (banner) { banner.remove(); banner = null; } };
+    const scegli = (scelta) => {
+        salvaScelta(scelta);
+        if (scelta === 'si') avviaAnalytics(); else fermaAnalytics();
+        chiudi();
+    };
+
+    const mostraBanner = (daUtente) => {
+        chiudi();
+        banner = document.createElement('section');
+        banner.className = 'cookie-banner';
+        banner.setAttribute('aria-label', 'Preferenze cookie');
+        banner.tabIndex = -1;
+        banner.innerHTML = '<p><strong>Possiamo contare le visite?</strong> Con il tuo consenso usiamo Google Analytics per capire quali pagine sono utili alle famiglie. Niente pubblicità. <a href="/privacy.html#cookie">Leggi di più</a></p>'
+            + '<div class="cookie-banner-azioni"><button type="button" data-scelta="no">Rifiuta</button><button type="button" data-scelta="si">Accetta</button></div>';
+        banner.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-scelta]');
+            if (b) scegli(b.dataset.scelta);
+        });
+        document.body.appendChild(banner);
+        if (daUtente) banner.focus();
+    };
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (!link) return;
+        if (link.hasAttribute('data-preferenze-cookie')) {
+            e.preventDefault();
+            mostraBanner(true);
+            return;
+        }
+        if (!attivo) return;
+        const href = link.getAttribute('href') || '';
+        const evento = /wa\.me|api\.whatsapp\.com/.test(href) ? 'contatto_whatsapp'
+            : href.startsWith('tel:') ? 'contatto_telefono'
+            : href.startsWith('mailto:') ? 'contatto_email' : null;
+        if (evento) gtag('event', evento, { transport_type: 'beacon' });
+    });
+
+    const scelta = leggiScelta();
+    if (scelta === 'si') avviaAnalytics();
+    else if (!scelta) mostraBanner(false);
+})();

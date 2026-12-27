@@ -692,6 +692,7 @@ def scrivi_sitemap(elenco):
         (f'{SITO}/pattinaggio-corsa-salerno.html', ultima_modifica('pattinaggio-corsa-salerno.html'), 'monthly', '0.9'),
         (f'{SITO}/pattinaggio-artistico-salerno.html', ultima_modifica('pattinaggio-artistico-salerno.html'), 'monthly', '0.9'),
         (f'{SITO}/gallery.html', ultima_modifica('gallery.html'), 'monthly', '0.6'),
+        (f'{SITO}/privacy.html', ultima_modifica('privacy.html'), 'yearly', '0.2'),
     ]
     # Per gli articoli conta il contenuto: lastmod = dateModified
     voci += [(f"{SITO}/news/{n['slug']}.html", n['quando'].isoformat(), 'yearly', '0.7') for n in elenco]
